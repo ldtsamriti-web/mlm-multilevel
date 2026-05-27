@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>MLM Multilevel Dashboard</title>
+
+	<style>
+		:root {
+			--bg: #edf2f7;
+			--panel: #ffffff;
+			--ink: #172033;
+			--muted: #667085;
+			--line: #e4eaf1;
+			--green: #16803c;
+			--blue: #2563eb;
+			--violet: #6d28d9;
+			--shadow: 0 12px 28px rgba(16, 24, 40, 0.08);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			padding: 22px;
+			background: var(--bg);
+			color: var(--ink);
+			font-family: Arial, sans-serif;
+		}
+
+		.shell {
+			max-width: 1220px;
+			margin: 0 auto;
+		}
+
+		.header {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 18px;
+			align-items: start;
+			padding: 24px;
+			background: #111827;
+			color: white;
+			border-radius: 8px;
+			box-shadow: var(--shadow);
+			margin-bottom: 16px;
+		}
+
+		.header h1 {
+			margin: 0 0 8px;
+			font-size: 26px;
+			line-height: 1.12;
+		}
+
+		.header-meta {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			color: #cbd5e1;
+			font-size: 13px;
+		}
+
+		.pill {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 5px 10px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.08);
+			border: 1px solid rgba(255, 255, 255, 0.18);
+		}
+
+		.rank-box {
+			min-width: 160px;
+			padding: 12px 14px;
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(255, 255, 255, 0.18);
+			border-radius: 8px;
+			text-align: right;
+		}
+
+		.rank-box span {
+			display: block;
+			color: #cbd5e1;
+			font-size: 11px;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+		}
+
+		.rank-box strong {
+			display: block;
+			margin-top: 5px;
+			font-size: 20px;
+		}
+
+		.kpi-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 12px;
+			margin-bottom: 16px;
+		}
+
+		.kpi,
+		.panel {
+			background: var(--panel);
+			border: 1px solid rgba(226, 232, 240, 0.95);
+			border-radius: 8px;
+			box-shadow: var(--shadow);
+		}
+
+		.kpi {
+			position: relative;
+			min-height: 106px;
+			padding: 16px;
+			overflow: hidden;
+		}
+
+		.kpi::before {
+			content: "";
+			position: absolute;
+			inset: 0 0 auto;
+			height: 4px;
+			background: var(--accent);
+		}
+
+		.kpi-label {
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--muted);
+		}
+
+		.kpi-value {
+			margin-top: 10px;
+			font-size: 24px;
+			font-weight: 800;
+			line-height: 1.12;
+		}
+
+		.kpi-note {
+			margin-top: 8px;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			gap: 16px;
+			margin-bottom: 16px;
+		}
+
+		.span-7 {
+			grid-column: span 7;
+		}
+
+		.span-5 {
+			grid-column: span 5;
+		}
+
+		.panel {
+			padding: 18px;
+		}
+
+		.panel-head {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-start;
+			gap: 16px;
+			margin-bottom: 12px;
+		}
+
+		.panel h2 {
+			margin: 0;
+			font-size: 17px;
+			line-height: 1.2;
+		}
+
+		.sub {
+			margin-top: 5px;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th {
+			text-align: left;
+			font-size: 12px;
+			color: var(--muted);
+			padding: 10px 8px;
+			border-bottom: 1px solid var(--line);
+		}
+
+		td {
+			padding: 10px 8px;
+			border-bottom: 1px solid var(--line);
+			font-size: 13px;
+		}
+
+		.link {
+			color: var(--blue);
+			text-decoration: none;
+			font-weight: 700;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="shell">
+		{% if error %}
+		<div class="panel">
+			<h2 style="margin:0;">{{ error }}</h2>
+		</div>
+		{% else %}
+
+		<div class="header">
+			<div>
+				<h1>{{ distributor_name }} ({{ distributor }})</h1>
+				<div class="header-meta">
+					<span class="pill">Status: <strong>{{ status }}</strong></span>
+					{% if join_date %}
+					<span class="pill">Join: <strong>{{ join_date }}</strong></span>
+					{% endif %}
+					<span class="pill">Sponsor: <strong>{{ sponsor }}</strong></span>
+					<span class="pill">Parent: <strong>{{ placement_parent }}</strong></span>
+					<span class="pill">Root: <strong>{{ root_distributor }}</strong></span>
+				</div>
+			</div>
+			<div class="rank-box">
+				<span>Current Rank</span>
+				<strong>{{ current_rank }}</strong>
+			</div>
+		</div>
+
+		<div class="kpi-grid">
+			<div class="kpi" style="--accent: var(--green);">
+				<div class="kpi-label">Wallet Balance</div>
+				<div class="kpi-value">₹{{ wallet_balance }}</div>
+				<div class="kpi-note">From ML Distributor field</div>
+			</div>
+			<div class="kpi" style="--accent: var(--blue);">
+				<div class="kpi-label">Direct Downline</div>
+				<div class="kpi-value">{{ direct_downline_count }}</div>
+				<div class="kpi-note">Immediate children</div>
+			</div>
+			<div class="kpi" style="--accent: var(--violet);">
+				<div class="kpi-label">Total Downline</div>
+				<div class="kpi-value">{{ total_downline_count }}</div>
+				<div class="kpi-note">All descendants{% if truncated %} (truncated){% endif %}</div>
+			</div>
+			<div class="kpi" style="--accent: #ea7308;">
+				<div class="kpi-label">Depth</div>
+				<div class="kpi-value">{{ max_depth }}</div>
+				<div class="kpi-note">Levels below selected</div>
+			</div>
+		</div>
+
+		<div class="grid">
+			<div class="panel span-7">
+				<div class="panel-head">
+					<div>
+						<h2>Quick Links</h2>
+						<div class="sub">Open the multi-level tree views</div>
+					</div>
+				</div>
+				<div style="display:flex; gap:16px; flex-wrap:wrap;">
+					<a class="link" href="/ml_genealogy?distributor={{ distributor }}" target="_blank">🌳 Network Tree</a>
+				</div>
+			</div>
+
+			<div class="panel span-5">
+				<div class="panel-head">
+					<div>
+						<h2>Selected Member</h2>
+						<div class="sub">Summary</div>
+					</div>
+				</div>
+				<table>
+					<tr><th style="width:40%;">Distributor</th><td>{{ distributor }}</td></tr>
+					<tr><th>Name</th><td>{{ distributor_name }}</td></tr>
+					<tr><th>Sponsor</th><td>{{ sponsor }}</td></tr>
+					<tr><th>Placement Parent</th><td>{{ placement_parent }}</td></tr>
+					<tr><th>Root</th><td>{{ root_distributor }}</td></tr>
+				</table>
+			</div>
+		</div>
+
+		<div class="panel">
+			<div class="panel-head">
+				<div>
+					<h2>Direct Downline</h2>
+					<div class="sub">Up to 30 immediate children</div>
+				</div>
+				<div class="sub">
+					<a class="link" href="/app/ml-distributor/{{ distributor }}">Open in Desk</a>
+				</div>
+			</div>
+
+			{% if direct_downline and direct_downline|length %}
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Name</th>
+						<th>Status</th>
+						<th>Join Date</th>
+						<th>Tree</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for row in direct_downline %}
+					<tr>
+						<td>{{ row.id }}</td>
+						<td>{{ row.name }}</td>
+						<td>{{ row.status }}</td>
+						<td>{{ row.join_date or "-" }}</td>
+						<td><a class="link" href="/ml_genealogy?distributor={{ row.id }}" target="_blank">View</a></td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<div class="sub">No downline members found.</div>
+			{% endif %}
+		</div>
+
+		{% endif %}
+	</div>
+</body>
+
+</html>
+
