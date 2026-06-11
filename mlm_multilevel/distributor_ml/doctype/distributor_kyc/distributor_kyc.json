@@ -1,0 +1,186 @@
+{
+    "actions": [],
+    "allow_rename": 1,
+    "autoname": "UL-DID-.####",
+    "creation": "2026-05-27 14:39:41.897704",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "distributor_name",
+        "user",
+        "plan_type",
+        "column_break_umxq",
+        "sponsor",
+        "sponsor_name",
+        "placement_parent",
+        "section_break_nchb",
+        "mobile_number",
+        "email",
+        "country",
+        "column_break_rfbi",
+        "join_date",
+        "status",
+        "current_rank",
+        "section_break_ckkg",
+        "wallet_balance",
+        "is_active",
+        "section_break_ckau",
+        "distributor_kyc",
+        "total_investment",
+        "active_investment"
+    ],
+    "fields": [
+        {
+            "fieldname": "distributor_name",
+            "fieldtype": "Data",
+            "in_list_view": 1,
+            "label": "Distributor Name",
+            "reqd": 1
+        },
+        {
+            "fieldname": "user",
+            "fieldtype": "Link",
+            "label": "User",
+            "options": "User"
+        },
+        {
+            "fieldname": "column_break_umxq",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "sponsor",
+            "fieldtype": "Link",
+            "label": "Sponsor",
+            "options": "UL Distributor"
+        },
+        {
+            "fetch_from": "sponsor.distributor_name",
+            "fieldname": "sponsor_name",
+            "fieldtype": "Data",
+            "label": "Sponsor Name"
+        },
+        {
+            "fieldname": "section_break_nchb",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "mobile_number",
+            "fieldtype": "Data",
+            "label": "Mobile Number"
+        },
+        {
+            "fieldname": "email",
+            "fieldtype": "Data",
+            "label": "Email"
+        },
+        {
+            "fieldname": "country",
+            "fieldtype": "Data",
+            "label": "Country"
+        },
+        {
+            "fieldname": "column_break_rfbi",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "join_date",
+            "fieldtype": "Date",
+            "label": "Join Date"
+        },
+        {
+            "default": "Pending KYC",
+            "fieldname": "status",
+            "fieldtype": "Select",
+            "in_list_view": 1,
+            "label": "Status",
+            "options": "Pending KYC\nActive\nInactive\nBlocked"
+        },
+        {
+            "default": "STR",
+            "fieldname": "current_rank",
+            "fieldtype": "Link",
+            "label": "Current Rank",
+            "options": "Rank"
+        },
+        {
+            "fieldname": "section_break_ckkg",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "wallet_balance",
+            "fieldtype": "Currency",
+            "label": "Wallet Balance",
+            "read_only": 1
+        },
+        {
+            "default": "0",
+            "fieldname": "is_active",
+            "fieldtype": "Check",
+            "label": "Is Active"
+        },
+        {
+            "fieldname": "section_break_ckau",
+            "fieldtype": "Section Break"
+        },
+        {
+            "fieldname": "distributor_kyc",
+            "fieldtype": "Table",
+            "label": "Distributor KYC",
+            "options": "Distributor KYC"
+        },
+        {
+            "fieldname": "total_investment",
+            "fieldtype": "Currency",
+            "label": "Total Investment"
+        },
+        {
+            "fieldname": "active_investment",
+            "fieldtype": "Currency",
+            "label": "Active Investment"
+        },
+        {
+            "fieldname": "placement_parent",
+            "fieldtype": "Link",
+            "label": "Placement Parent",
+            "options": "UL Distributor"
+        },
+        {
+            "fieldname": "plan_type",
+            "fieldtype": "Link",
+            "label": "Plan type",
+            "options": "Commission Plan"
+        }
+    ],
+    "grid_page_length": 50,
+    "hide_toolbar": 1,
+    "index_web_pages_for_search": 1,
+    "links": [],
+    "modified": "2026-06-09 12:46:52.394189",
+    "modified_by": "Administrator",
+    "module": "Distributor_ML",
+    "name": "UL Distributor",
+    "naming_rule": "Expression",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "row_format": "Dynamic",
+    "rows_threshold_for_grid_search": 20,
+    "show_title_field_in_link": 1,
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": [],
+    "title_field": "distributor_name",
+    "track_changes": 1
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Unilevel Rank History</title>
+	<style>
+		body { font-family: Arial, sans-serif; padding: 30px; background: #f5f7fb; color: #172033; }
+		.shell { max-width: 1180px; margin: 0 auto; }
+		.topbar { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
+		h1 { margin: 0 0 6px; font-size: 26px; }
+		.sub { color: #667085; font-size: 13px; }
+		.nav { display: flex; gap: 10px; flex-wrap: wrap; }
+		.nav a { color: #2563eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+		.card, .rank-card { background: white; border: 1px solid #e4eaf1; border-radius: 8px; box-shadow: 0 12px 28px rgba(16, 24, 40, 0.08); }
+		.rank-card { padding: 18px; margin-bottom: 18px; }
+		.rank-label { font-size: 12px; color: #667085; font-weight: 700; text-transform: uppercase; }
+		.rank-value { margin-top: 10px; font-size: 28px; font-weight: 800; color: #2563eb; }
+		.card { padding: 18px; overflow-x: auto; }
+		table { width: 100%; border-collapse: collapse; min-width: 760px; }
+		th { text-align: left; color: #667085; padding: 11px 8px; border-bottom: 1px solid #e4eaf1; font-size: 12px; }
+		td { padding: 11px 8px; border-bottom: 1px solid #e4eaf1; font-size: 13px; }
+		.badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; display: inline-block; }
+		.badge-promotion { background: #e8f5e9; color: #16803c; }
+		.badge-demotion { background: #ffebee; color: #c62828; }
+		.error { text-align: center; color: #c62828; font-size: 18px; margin-top: 50px; }
+		@media (max-width: 760px) { body { padding: 16px; } .topbar { display: block; } .nav { margin-top: 12px; } }
+	</style>
+</head>
+
+<body>
+	<div class="shell">
+		{% if error %}
+		<div class="error">{{ error }}</div>
+		{% else %}
+		<div class="topbar">
+			<div>
+				<h1>Unilevel Rank History</h1>
+				<div class="sub">{{ distributor_name }} ({{ distributor }})</div>
+			</div>
+			<div class="nav">
+				<a href="/ml_dashboard?distributor={{ distributor }}">Dashboard</a>
+				<a href="/ml_wallet?distributor={{ distributor }}">Wallet</a>
+				<a href="/ml_commissions?distributor={{ distributor }}">Commissions</a>
+				<a href="/ml_payouts?distributor={{ distributor }}">Payouts</a>
+			</div>
+		</div>
+
+		<div class="rank-card">
+			<div class="rank-label">Current Rank</div>
+			<div class="rank-value">{{ current_rank }}</div>
+		</div>
+
+		<div class="card">
+			<h3 style="margin:0 0 14px;">Rank Change History</h3>
+			{% if rank_logs %}
+			<table>
+				<thead>
+					<tr>
+						<th>Date</th>
+						<th>Old Rank</th>
+						<th>New Rank</th>
+						<th>Change</th>
+						<th>Personal PV</th>
+						<th>Team BV</th>
+						<th>Triggered By</th>
+						<th>Remarks</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for r in rank_logs %}
+					<tr>
+						<td>{{ r.date }}</td>
+						<td>{{ r.old_rank or "-" }}</td>
+						<td>{{ r.new_rank or "-" }}</td>
+						<td><span class="badge badge-{{ r.change_type.lower() }}">{{ r.change_type }}</span></td>
+						<td>{{ r.personal_pv or 0 }}</td>
+						<td>{{ r.team_bv or 0 }}</td>
+						<td>{{ r.triggered_by or "-" }}</td>
+						<td>{{ r.remarks or "-" }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p class="sub" style="text-align:center;">No rank changes yet.</p>
+			{% endif %}
+		</div>
+		{% endif %}
+	</div>
+</body>
+
+</html>

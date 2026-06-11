@@ -2,7 +2,7 @@ import frappe
 
 
 def _build_index():
-	members = frappe.get_all("ML Distributor", fields=["name", "placement_parent"])
+	members = frappe.get_all("UL Distributor", fields=["name", "placement_parent"])
 	by_id = {m.name: m for m in members}
 	children = {}
 	for m in members:
@@ -47,7 +47,7 @@ def get_summary(distributor):
 	if not distributor:
 		frappe.throw("Distributor is required.")
 
-	if not frappe.db.exists("ML Distributor", distributor):
+	if not frappe.db.exists("UL Distributor", distributor):
 		frappe.throw("Distributor not found.")
 
 	by_id, children = _build_index()
@@ -62,4 +62,3 @@ def get_summary(distributor):
 		"total_downline_count": total,
 		"truncated": truncated,
 	}
-

@@ -1,0 +1,243 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-06-10 12:11:20.489565",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_svih",
+  "bonus_name",
+  "bonus_type",
+  "status",
+  "applies_to_plan_type",
+  "column_break_atsa",
+  "bonus_percent",
+  "bonus_amount",
+  "minimum_rank",
+  "minimum_personal_pv",
+  "minimum_team_pv",
+  "section_break_fast_start",
+  "fast_start_window_days",
+  "fast_start_min_direct_sponsors",
+  "section_break_matching",
+  "matching_max_levels",
+  "section_break_generation",
+  "generation_boundary_rank",
+  "section_break_recurring",
+  "minimum_consecutive_months",
+  "recurring_monthly_amount",
+  "section_break_contest",
+  "contest_start_date",
+  "contest_end_date",
+  "column_break_contest",
+  "contest_goal_type",
+  "contest_goal_value",
+  "contest_description"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_svih",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "bonus_name",
+   "fieldtype": "Data",
+   "label": "Bonus Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bonus_type",
+   "fieldtype": "Select",
+   "label": "Bonus Type",
+   "options": "Fast Start\nRank Advancement\nMatching\nGeneration\nCar Bonus\nLifestyle Bonus\nContest Bonus",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive",
+   "default": "Active"
+  },
+  {
+   "fieldname": "applies_to_plan_type",
+   "fieldtype": "Select",
+   "label": "Applies to Plan Type",
+   "options": "All\nUnilevel\nBinary\nMatrix\nBreakaway"
+  },
+  {
+   "fieldname": "bonus_percent",
+   "fieldtype": "Percent",
+   "label": "Bonus Percent"
+  },
+  {
+   "fieldname": "column_break_atsa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bonus_amount",
+   "fieldtype": "Currency",
+   "label": "Bonus Amount",
+   "description": "Fixed bonus amount (used if set, else Bonus Percent is applied on base)"
+  },
+  {
+   "fieldname": "minimum_rank",
+   "fieldtype": "Link",
+   "label": "Minimum Rank",
+   "options": "Rank"
+  },
+  {
+   "fieldname": "minimum_personal_pv",
+   "fieldtype": "Float",
+   "label": "Minimum Personal PV"
+  },
+  {
+   "fieldname": "minimum_team_pv",
+   "fieldtype": "Float",
+   "label": "Minimum Team PV"
+  },
+  {
+   "fieldname": "section_break_fast_start",
+   "fieldtype": "Section Break",
+   "label": "Fast Start Settings",
+   "depends_on": "eval:doc.bonus_type=='Fast Start'"
+  },
+  {
+   "fieldname": "fast_start_window_days",
+   "fieldtype": "Int",
+   "label": "Window (Days)",
+   "default": "30",
+   "description": "Number of days after enrollment during which the bonus can be earned",
+   "depends_on": "eval:doc.bonus_type=='Fast Start'"
+  },
+  {
+   "fieldname": "fast_start_min_direct_sponsors",
+   "fieldtype": "Int",
+   "label": "Minimum Direct Sponsors",
+   "default": "3",
+   "description": "Number of active directly sponsored enrollees required to qualify",
+   "depends_on": "eval:doc.bonus_type=='Fast Start'"
+  },
+  {
+   "fieldname": "section_break_matching",
+   "fieldtype": "Section Break",
+   "label": "Matching Bonus Settings",
+   "depends_on": "eval:doc.bonus_type=='Matching'"
+  },
+  {
+   "fieldname": "matching_max_levels",
+   "fieldtype": "Int",
+   "label": "Max Sponsor Levels",
+   "default": "1",
+   "description": "How many sponsor levels up the matching bonus is paid (1 = direct sponsor only)",
+   "depends_on": "eval:doc.bonus_type=='Matching'"
+  },
+  {
+   "fieldname": "section_break_generation",
+   "fieldtype": "Section Break",
+   "label": "Generation Bonus Settings",
+   "depends_on": "eval:doc.bonus_type=='Generation'"
+  },
+  {
+   "fieldname": "generation_boundary_rank",
+   "fieldtype": "Link",
+   "label": "Generation Boundary Rank",
+   "options": "Rank",
+   "description": "Volume below distributors of this rank (or higher) is included",
+   "depends_on": "eval:doc.bonus_type=='Generation'"
+  },
+  {
+   "fieldname": "section_break_recurring",
+   "fieldtype": "Section Break",
+   "label": "Recurring Bonus Settings",
+   "depends_on": "eval:['Car Bonus','Lifestyle Bonus'].includes(doc.bonus_type)"
+  },
+  {
+   "fieldname": "minimum_consecutive_months",
+   "fieldtype": "Int",
+   "label": "Minimum Consecutive Months",
+   "default": "1",
+   "description": "Number of consecutive months the distributor must maintain rank to qualify",
+   "depends_on": "eval:['Car Bonus','Lifestyle Bonus'].includes(doc.bonus_type)"
+  },
+  {
+   "fieldname": "recurring_monthly_amount",
+   "fieldtype": "Currency",
+   "label": "Recurring Monthly Amount",
+   "description": "Fixed monthly payout for qualifying distributors (overrides Bonus Amount when set)",
+   "depends_on": "eval:['Car Bonus','Lifestyle Bonus'].includes(doc.bonus_type)"
+  },
+  {
+   "fieldname": "section_break_contest",
+   "fieldtype": "Section Break",
+   "label": "Contest / Incentive Settings",
+   "depends_on": "eval:doc.bonus_type=='Contest Bonus'"
+  },
+  {
+   "fieldname": "contest_start_date",
+   "fieldtype": "Date",
+   "label": "Contest Start Date",
+   "depends_on": "eval:doc.bonus_type=='Contest Bonus'"
+  },
+  {
+   "fieldname": "contest_end_date",
+   "fieldtype": "Date",
+   "label": "Contest End Date",
+   "depends_on": "eval:doc.bonus_type=='Contest Bonus'"
+  },
+  {
+   "fieldname": "column_break_contest",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contest_goal_type",
+   "fieldtype": "Select",
+   "label": "Goal Type",
+   "options": "\nPersonal PV\nTeam PV\nDirect Sponsors\nTeam Size",
+   "depends_on": "eval:doc.bonus_type=='Contest Bonus'"
+  },
+  {
+   "fieldname": "contest_goal_value",
+   "fieldtype": "Float",
+   "label": "Goal Value",
+   "description": "Target value that must be met to qualify for the contest bonus",
+   "depends_on": "eval:doc.bonus_type=='Contest Bonus'"
+  },
+  {
+   "fieldname": "contest_description",
+   "fieldtype": "Small Text",
+   "label": "Contest Description",
+   "depends_on": "eval:doc.bonus_type=='Contest Bonus'"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-06-10 13:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bonus",
+ "name": "Bonus Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

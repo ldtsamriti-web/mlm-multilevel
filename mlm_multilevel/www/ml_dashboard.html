@@ -1,338 +1,560 @@
+
 <!DOCTYPE html>
 <html>
-
 <head>
-	<title>MLM Multilevel Dashboard</title>
+  <title>MLM Analytics Dashboard</title>
+  <style>
+    :root {
+      --bg: #edf2f7;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e4eaf1;
+      --green: #16803c;
+      --blue: #2563eb;
+      --cyan: #0891b2;
+      --orange: #ea7308;
+      --red: #c92a2a;
+      --violet: #6d28d9;
+      --shadow: 0 12px 28px rgba(16,24,40,0.08);
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:22px; background:var(--bg); color:var(--ink); font-family:Arial,sans-serif; }
+    .shell { max-width:1320px; margin:0 auto; }
 
-	<style>
-		:root {
-			--bg: #edf2f7;
-			--panel: #ffffff;
-			--ink: #172033;
-			--muted: #667085;
-			--line: #e4eaf1;
-			--green: #16803c;
-			--blue: #2563eb;
-			--violet: #6d28d9;
-			--shadow: 0 12px 28px rgba(16, 24, 40, 0.08);
-		}
+    /* HEADER */
+    .header {
+      display:grid; grid-template-columns:minmax(0,1fr) auto;
+      gap:18px; align-items:start; padding:24px;
+      background:#111827; color:white;
+      border-radius:8px; box-shadow:var(--shadow); margin-bottom:16px;
+    }
+    .header h1 { margin:0 0 8px; font-size:28px; line-height:1.12; }
+    .header-meta { display:flex; flex-wrap:wrap; gap:8px; color:#cbd5e1; font-size:13px; }
+    .rank-box {
+      min-width:150px; padding:12px 14px;
+      background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18);
+      border-radius:8px; text-align:right;
+    }
+    .rank-box span { display:block; color:#cbd5e1; font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+    .rank-box strong { display:block; margin-top:5px; font-size:20px; }
 
-		* {
-			box-sizing: border-box;
-		}
+    /* KPI */
+    .kpi-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi, .panel { background:var(--panel); border:1px solid rgba(226,232,240,.95); border-radius:8px; box-shadow:var(--shadow); }
+    .kpi { position:relative; min-height:118px; padding:17px; overflow:hidden; }
+    .kpi::before { content:""; position:absolute; inset:0 0 auto; height:4px; background:var(--accent); }
+    .kpi-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    .kpi-value { margin-top:10px; font-size:24px; font-weight:800; line-height:1.12; }
+    .kpi-note { margin-top:8px; color:var(--muted); font-size:12px; }
 
-		body {
-			margin: 0;
-			padding: 22px;
-			background: var(--bg);
-			color: var(--ink);
-			font-family: Arial, sans-serif;
-		}
+    /* GRID */
+    .grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; margin-bottom:16px; }
+    .span-12 { grid-column:span 12; }
+    .span-8  { grid-column:span 8; }
+    .span-7  { grid-column:span 7; }
+    .span-6  { grid-column:span 6; }
+    .span-5  { grid-column:span 5; }
+    .span-4  { grid-column:span 4; }
 
-		.shell {
-			max-width: 1220px;
-			margin: 0 auto;
-		}
+    /* PANEL */
+    .panel { padding:18px; min-height:310px; }
+    .panel.short { min-height:250px; }
+    .panel-head { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:12px; }
+    .panel h2 { margin:0; font-size:17px; line-height:1.2; }
+    .sub { margin-top:5px; color:var(--muted); font-size:12px; }
+    .panel-total { font-size:20px; font-weight:800; white-space:nowrap; }
 
-		.header {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
-			gap: 18px;
-			align-items: start;
-			padding: 24px;
-			background: #111827;
-			color: white;
-			border-radius: 8px;
-			box-shadow: var(--shadow);
-			margin-bottom: 16px;
-		}
+    /* CHARTS */
+    .chart { position:relative; width:100%; height:235px; }
+    .chart.tall { height:285px; }
+    .chart.small { height:185px; }
+    .chart svg { width:100%; height:100%; display:block; }
 
-		.header h1 {
-			margin: 0 0 8px;
-			font-size: 26px;
-			line-height: 1.12;
-		}
+    /* LEGEND */
+    .legend { display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:12px; color:var(--muted); font-size:12px; }
+    .legend-item { display:inline-flex; align-items:center; gap:7px; }
+    .swatch { width:10px; height:10px; border-radius:3px; background:var(--color); }
 
-		.header-meta {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 8px;
-			color: #cbd5e1;
-			font-size: 13px;
-		}
+    /* DONUT */
+    .donut-center { position:absolute; inset:0; display:grid; place-items:center; text-align:center; pointer-events:none; }
+    .donut-center strong { display:block; font-size:20px; }
+    .donut-center span { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
 
-		.pill {
-			display: inline-flex;
-			align-items: center;
-			gap: 6px;
-			padding: 5px 10px;
-			border-radius: 999px;
-			background: rgba(255, 255, 255, 0.08);
-			border: 1px solid rgba(255, 255, 255, 0.18);
-		}
+    /* SPLIT BARS */
+    .split-bars { display:grid; gap:12px; margin-top:16px; }
+    .split-row { display:grid; grid-template-columns:78px 1fr 48px; align-items:center; gap:10px; font-size:13px; }
+    .track { height:10px; background:#e7edf4; border-radius:999px; overflow:hidden; }
+    .fill { display:block; height:100%; width:var(--width); background:var(--color); border-radius:inherit; }
 
-		.rank-box {
-			min-width: 160px;
-			padding: 12px 14px;
-			background: rgba(255, 255, 255, 0.1);
-			border: 1px solid rgba(255, 255, 255, 0.18);
-			border-radius: 8px;
-			text-align: right;
-		}
+    /* INSIGHTS */
+    .insights { display:grid; gap:10px; }
+    .insight { padding:12px 13px; background:#fff7ed; border:1px solid #fed7aa; border-left:4px solid var(--orange); border-radius:8px; font-size:13px; line-height:1.35; }
 
-		.rank-box span {
-			display: block;
-			color: #cbd5e1;
-			font-size: 11px;
-			text-transform: uppercase;
-			letter-spacing: 0.08em;
-		}
+    /* TABLE */
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; min-width:500px; border-collapse:collapse; }
+    th, td { padding:11px 10px; border-bottom:1px solid var(--line); text-align:left; font-size:13px; white-space:nowrap; }
+    th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
 
-		.rank-box strong {
-			display: block;
-			margin-top: 5px;
-			font-size: 20px;
-		}
+    /* BADGES */
+    .badge { display:inline-block; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700; }
+    .badge-paid, .badge-credit, .badge-active { color:#166534; background:#dcfce7; }
+    .badge-pending, .badge-approved { color:#9a3412; background:#ffedd5; }
+    .badge-cancelled, .badge-debit, .badge-rejected { color:#991b1b; background:#fee2e2; }
 
-		.kpi-grid {
-			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 12px;
-			margin-bottom: 16px;
-		}
+    /* ACTIONS */
+    .actions { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:8px; }
+    .action-link {
+      display:flex; align-items:center; justify-content:center;
+      min-height:44px; padding:10px 12px;
+      border:1px solid var(--line); border-radius:8px;
+      background:#f8fafc; color:var(--ink);
+      text-decoration:none; font-size:13px; font-weight:800; text-align:center;
+    }
+    .action-link:hover { background:#e8eef6; }
 
-		.kpi,
-		.panel {
-			background: var(--panel);
-			border: 1px solid rgba(226, 232, 240, 0.95);
-			border-radius: 8px;
-			box-shadow: var(--shadow);
-		}
+    .link { color:var(--blue); text-decoration:none; font-weight:700; }
+    .empty, .error-msg { color:var(--muted); font-size:13px; }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); }
+    .green { color:var(--green); }
+    .blue  { color:var(--blue); }
+    .orange { color:var(--orange); }
+    .red { color:var(--red); }
 
-		.kpi {
-			position: relative;
-			min-height: 106px;
-			padding: 16px;
-			overflow: hidden;
-		}
-
-		.kpi::before {
-			content: "";
-			position: absolute;
-			inset: 0 0 auto;
-			height: 4px;
-			background: var(--accent);
-		}
-
-		.kpi-label {
-			font-size: 11px;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-			color: var(--muted);
-		}
-
-		.kpi-value {
-			margin-top: 10px;
-			font-size: 24px;
-			font-weight: 800;
-			line-height: 1.12;
-		}
-
-		.kpi-note {
-			margin-top: 8px;
-			color: var(--muted);
-			font-size: 12px;
-		}
-
-		.grid {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			gap: 16px;
-			margin-bottom: 16px;
-		}
-
-		.span-7 {
-			grid-column: span 7;
-		}
-
-		.span-5 {
-			grid-column: span 5;
-		}
-
-		.panel {
-			padding: 18px;
-		}
-
-		.panel-head {
-			display: flex;
-			justify-content: space-between;
-			align-items: flex-start;
-			gap: 16px;
-			margin-bottom: 12px;
-		}
-
-		.panel h2 {
-			margin: 0;
-			font-size: 17px;
-			line-height: 1.2;
-		}
-
-		.sub {
-			margin-top: 5px;
-			color: var(--muted);
-			font-size: 12px;
-		}
-
-		table {
-			width: 100%;
-			border-collapse: collapse;
-		}
-
-		th {
-			text-align: left;
-			font-size: 12px;
-			color: var(--muted);
-			padding: 10px 8px;
-			border-bottom: 1px solid var(--line);
-		}
-
-		td {
-			padding: 10px 8px;
-			border-bottom: 1px solid var(--line);
-			font-size: 13px;
-		}
-
-		.link {
-			color: var(--blue);
-			text-decoration: none;
-			font-weight: 700;
-		}
-	</style>
+    @media(max-width:1120px){
+      .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .span-8,.span-7,.span-6,.span-5,.span-4,.span-12 { grid-column:span 12; }
+    }
+    @media(max-width:720px){
+      body { padding:14px; }
+      .header { grid-template-columns:1fr; }
+      .rank-box { text-align:left; }
+      .kpi-grid { grid-template-columns:1fr; }
+      .panel-head { flex-direction:column; }
+      .actions { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
 </head>
-
 <body>
-	<div class="shell">
-		{% if error %}
-		<div class="panel">
-			<h2 style="margin:0;">{{ error }}</h2>
-		</div>
-		{% else %}
 
-		<div class="header">
-			<div>
-				<h1>{{ distributor_name }} ({{ distributor }})</h1>
-				<div class="header-meta">
-					<span class="pill">Status: <strong>{{ status }}</strong></span>
-					{% if join_date %}
-					<span class="pill">Join: <strong>{{ join_date }}</strong></span>
-					{% endif %}
-					<span class="pill">Sponsor: <strong>{{ sponsor }}</strong></span>
-					<span class="pill">Parent: <strong>{{ placement_parent }}</strong></span>
-					<span class="pill">Root: <strong>{{ root_distributor }}</strong></span>
-				</div>
-			</div>
-			<div class="rank-box">
-				<span>Current Rank</span>
-				<strong>{{ current_rank }}</strong>
-			</div>
-		</div>
+{% if error %}
+  <div style="max-width:560px;margin:80px auto;padding:24px;background:white;color:var(--red);text-align:center;border-radius:8px;box-shadow:var(--shadow);">
+    {{ error }}
+  </div>
+{% else %}
 
-		<div class="kpi-grid">
-			<div class="kpi" style="--accent: var(--green);">
-				<div class="kpi-label">Wallet Balance</div>
-				<div class="kpi-value">₹{{ wallet_balance }}</div>
-				<div class="kpi-note">From ML Distributor field</div>
-			</div>
-			<div class="kpi" style="--accent: var(--blue);">
-				<div class="kpi-label">Direct Downline</div>
-				<div class="kpi-value">{{ direct_downline_count }}</div>
-				<div class="kpi-note">Immediate children</div>
-			</div>
-			<div class="kpi" style="--accent: var(--violet);">
-				<div class="kpi-label">Total Downline</div>
-				<div class="kpi-value">{{ total_downline_count }}</div>
-				<div class="kpi-note">All descendants{% if truncated %} (truncated){% endif %}</div>
-			</div>
-			<div class="kpi" style="--accent: #ea7308;">
-				<div class="kpi-label">Depth</div>
-				<div class="kpi-value">{{ max_depth }}</div>
-				<div class="kpi-note">Levels below selected</div>
-			</div>
-		</div>
+<div class="shell">
 
-		<div class="grid">
-			<div class="panel span-7">
-				<div class="panel-head">
-					<div>
-						<h2>Quick Links</h2>
-						<div class="sub">Open the multi-level tree views</div>
-					</div>
-				</div>
-				<div style="display:flex; gap:16px; flex-wrap:wrap;">
-					<a class="link" href="/ml_genealogy?distributor={{ distributor }}" target="_blank">🌳 Network Tree</a>
-				</div>
-			</div>
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <h1>{{ distributor_name }}</h1>
+      <div class="header-meta">
+        <span class="pill">{{ distributor }}</span>
+        <span class="pill">Joined {{ join_date }}</span>
+        <span class="pill">{{ status }}</span>
+        <span class="pill">Sponsor: {{ sponsor_name }}</span>
+      </div>
+    </div>
+    <div class="rank-box">
+      <span>Current Rank</span>
+      <strong>{{ current_rank }}</strong>
+    </div>
+  </header>
 
-			<div class="panel span-5">
-				<div class="panel-head">
-					<div>
-						<h2>Selected Member</h2>
-						<div class="sub">Summary</div>
-					</div>
-				</div>
-				<table>
-					<tr><th style="width:40%;">Distributor</th><td>{{ distributor }}</td></tr>
-					<tr><th>Name</th><td>{{ distributor_name }}</td></tr>
-					<tr><th>Sponsor</th><td>{{ sponsor }}</td></tr>
-					<tr><th>Placement Parent</th><td>{{ placement_parent }}</td></tr>
-					<tr><th>Root</th><td>{{ root_distributor }}</td></tr>
-				</table>
-			</div>
-		</div>
+  <!-- KPI ROW -->
+  <section class="kpi-grid">
+    <div class="kpi" style="--accent:var(--green);">
+      <div class="kpi-label">Wallet Balance</div>
+      <div class="kpi-value green">₹{{ balance }}</div>
+      <div class="kpi-note">Credits ₹{{ total_credit }} | Debits ₹{{ total_debit }}</div>
+    </div>
+    <div class="kpi" style="--accent:var(--blue);">
+      <div class="kpi-label">Total Commission</div>
+      <div class="kpi-value blue">₹{{ total_commission }}</div>
+      <div class="kpi-note">Paid ₹{{ paid_commission }} | Pending ₹{{ pending_commission }}</div>
+    </div>
+    <div class="kpi" style="--accent:var(--cyan);">
+      <div class="kpi-label">Direct Income</div>
+      <div class="kpi-value">₹{{ direct_commission }}</div>
+      <div class="kpi-note">Sponsor based earnings</div>
+    </div>
+    <div class="kpi" style="--accent:var(--orange);">
+      <div class="kpi-label">Binary Income</div>
+      <div class="kpi-value orange">₹{{ binary_commission }}</div>
+      <div class="kpi-note">Pair matching earnings</div>
+    </div>
+    <div class="kpi" style="--accent:var(--violet);">
+      <div class="kpi-label">Business Volume</div>
+      <div class="kpi-value">₹{{ total_business }}</div>
+      <div class="kpi-note">PV {{ total_pv }} | BV {{ total_bv }}</div>
+    </div>
+    <div class="kpi" style="--accent:var(--red);">
+      <div class="kpi-label">Network</div>
+      <div class="kpi-value">{{ total_downline }}</div>
+      <div class="kpi-note">Balance score {{ balance_score }}%</div>
+    </div>
+  </section>
 
-		<div class="panel">
-			<div class="panel-head">
-				<div>
-					<h2>Direct Downline</h2>
-					<div class="sub">Up to 30 immediate children</div>
-				</div>
-				<div class="sub">
-					<a class="link" href="/app/ml-distributor/{{ distributor }}">Open in Desk</a>
-				</div>
-			</div>
+  <!-- QUICK LINKS -->
+  <section class="panel" style="min-height:auto;margin-bottom:16px;">
+    <div class="panel-head">
+      <div><h2>Quick Links</h2><div class="sub">Open distributor self-service pages</div></div>
+    </div>
+    <div class="actions">
+      <a class="action-link" href="/ml_wallet?distributor={{ distributor }}">Wallet</a>
+      <a class="action-link" href="/ml_commissions?distributor={{ distributor }}">Commissions</a>
+      <a class="action-link" href="/ml_payouts?distributor={{ distributor }}">Payouts</a>
+      <a class="action-link" href="/ml_rank_history?distributor={{ distributor }}">Rank History</a>
+      <a class="action-link" href="/genealogy?distributor={{ distributor }}" target="_blank">Network Tree</a>
+    </div>
+  </section>
 
-			{% if direct_downline and direct_downline|length %}
-			<table>
-				<thead>
-					<tr>
-						<th>ID</th>
-						<th>Name</th>
-						<th>Status</th>
-						<th>Join Date</th>
-						<th>Tree</th>
-					</tr>
-				</thead>
-				<tbody>
-					{% for row in direct_downline %}
-					<tr>
-						<td>{{ row.id }}</td>
-						<td>{{ row.name }}</td>
-						<td>{{ row.status }}</td>
-						<td>{{ row.join_date or "-" }}</td>
-						<td><a class="link" href="/ml_genealogy?distributor={{ row.id }}" target="_blank">View</a></td>
-					</tr>
-					{% endfor %}
-				</tbody>
-			</table>
-			{% else %}
-			<div class="sub">No downline members found.</div>
-			{% endif %}
-		</div>
+  <!-- INCOME TREND + COMMISSION MIX -->
+  <section class="grid">
+    <div class="panel span-8">
+      <div class="panel-head">
+        <div>
+          <h2>Income Trend</h2>
+          <div class="sub">Commission generated over the last 14 days</div>
+        </div>
+        <div class="panel-total green">₹{{ last_14_days_income }}</div>
+      </div>
+      <div id="income-trend" class="chart tall"></div>
+    </div>
+    <div class="panel span-4">
+      <div class="panel-head">
+        <div>
+          <h2>Commission Mix</h2>
+          <div class="sub">Income split by type</div>
+        </div>
+      </div>
+      <div class="chart" id="commission-mix">
+        <div class="donut-center">
+          <div><strong>₹{{ total_commission }}</strong><span>Total</span></div>
+        </div>
+      </div>
+      <div class="legend" id="commission-mix-legend"></div>
+    </div>
+  </section>
 
-		{% endif %}
-	</div>
+  <!-- BUSINESS TREND + NETWORK BALANCE -->
+  <section class="grid">
+    <div class="panel span-7">
+      <div class="panel-head">
+        <div>
+          <h2>Business Analysis</h2>
+          <div class="sub">Amount, PV and BV over the last 14 days</div>
+        </div>
+        <div class="panel-total blue">₹{{ total_business }}</div>
+      </div>
+      <div id="business-trend" class="chart"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="--color:var(--blue);"></span>Amount</span>
+        <span class="legend-item"><span class="swatch" style="--color:var(--green);"></span>PV</span>
+        <span class="legend-item"><span class="swatch" style="--color:var(--orange);"></span>BV</span>
+      </div>
+    </div>
+    <div class="panel span-5">
+      <div class="panel-head">
+        <div>
+          <h2>Network Balance</h2>
+          <div class="sub">Left and right leg comparison</div>
+        </div>
+        <div class="panel-total">{{ total_downline }}</div>
+      </div>
+      <div id="network-bars" class="chart small"></div>
+      {% set total_leg = left_count + right_count %}
+      {% set left_pct  = (left_count  * 100 / total_leg) if total_leg else 0 %}
+      {% set right_pct = (right_count * 100 / total_leg) if total_leg else 0 %}
+      <div class="split-bars">
+        <div class="split-row">
+          <span>Left</span>
+          <span class="track"><span class="fill" style="--width:{{ left_pct }}%;--color:var(--blue);"></span></span>
+          <strong>{{ left_count }}</strong>
+        </div>
+        <div class="split-row">
+          <span>Right</span>
+          <span class="track"><span class="fill" style="--width:{{ right_pct }}%;--color:var(--violet);"></span></span>
+          <strong>{{ right_count }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALLET MIX + COMMISSION STATUS -->
+  <section class="grid">
+    <div class="panel span-6">
+      <div class="panel-head">
+        <div><h2>Wallet Mix</h2><div class="sub">Credit, debit and available balance</div></div>
+      </div>
+      <div id="wallet-mix" class="chart">
+        <div class="donut-center">
+          <div><strong>₹{{ balance }}</strong><span>Balance</span></div>
+        </div>
+      </div>
+      <div class="legend" id="wallet-mix-legend"></div>
+    </div>
+    <div class="panel span-6">
+      <div class="panel-head">
+        <div><h2>Commission Status</h2><div class="sub">Paid vs pending commission</div></div>
+      </div>
+      <div id="commission-status" class="chart"></div>
+    </div>
+  </section>
+
+  <!-- WALLET CASHFLOW -->
+  <section class="grid">
+    <div class="panel span-12">
+      <div class="panel-head">
+        <div><h2>Wallet Cashflow</h2><div class="sub">Credit and debit flow over the last 14 days</div></div>
+      </div>
+      <div id="wallet-flow" class="chart"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="--color:var(--green);"></span>Credit</span>
+        <span class="legend-item"><span class="swatch" style="--color:var(--red);"></span>Debit</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT TRANSACTIONS + COMMISSIONS -->
+  <section class="grid">
+    <div class="panel span-6">
+      <div class="panel-head">
+        <div><h2>Recent Transactions</h2><div class="sub">Latest business activity</div></div>
+      </div>
+      {% if recent_transactions %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Date</th><th>Type</th><th>Amount</th><th>PV</th><th>BV</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {% for t in recent_transactions %}
+            <tr>
+              <td>{{ t.name }}</td>
+              <td>{{ t.posting_date }}</td>
+              <td>{{ t.transaction_type }}</td>
+              <td>₹{{ t.amount }}</td>
+              <td>{{ t.pv or 0 }}</td>
+              <td>{{ t.bv or 0 }}</td>
+              <td><span class="badge badge-{{ (t.status or 'draft').lower() }}">{{ t.status or "Draft" }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="empty">No transactions yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel span-6">
+      <div class="panel-head">
+        <div><h2>Recent Commissions</h2><div class="sub">Latest approved commission entries</div></div>
+      </div>
+      {% if recent_commissions %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            {% for c in recent_commissions %}
+            <tr>
+              <td>{{ c.name }}</td>
+              <td>{{ c.creation }}</td>
+              <td>{{ c.commission_type }}</td>
+              <td>₹{{ c.commission_amount }}</td>
+              <td><span class="badge badge-{{ (c.status or 'pending').lower() }}">{{ c.status or "Pending" }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="empty">No commission entries yet.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="panel" style="margin-bottom:16px;">
+    <div class="panel-head">
+      <div><h2>Analysis Insights</h2><div class="sub">Automatic signals from the dashboard data</div></div>
+    </div>
+    {% if insights %}
+      <div class="insights">
+        {% for item in insights %}
+          <div class="insight">{{ item }}</div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">No alerts. The account looks steady.</p>
+    {% endif %}
+  </section>
+
+</div><!-- /shell -->
+
+<script>
+  const data = {
+    incomeLabels:           {{ income_chart_labels | safe }},
+    incomeValues:           {{ income_chart_values | safe }},
+    businessLabels:         {{ business_chart_labels | safe }},
+    businessAmount:         {{ business_amount_values | safe }},
+    businessPv:             {{ business_pv_values | safe }},
+    businessBv:             {{ business_bv_values | safe }},
+    commissionTypeLabels:   {{ commission_type_labels | safe }},
+    commissionTypeValues:   {{ commission_type_values | safe }},
+    commissionStatusLabels: {{ commission_status_labels | safe }},
+    commissionStatusValues: {{ commission_status_values | safe }},
+    walletLabels:           {{ wallet_chart_labels | safe }},
+    walletCredit:           {{ wallet_credit_values | safe }},
+    walletDebit:            {{ wallet_debit_values | safe }},
+    walletMixLabels:        {{ wallet_mix_labels | safe }},
+    walletMixValues:        {{ wallet_mix_values | safe }},
+    networkLabels:          {{ network_labels | safe }},
+    networkValues:          {{ network_values | safe }}
+  };
+
+  const C = {
+    green:"#16803c", blue:"#2563eb", cyan:"#0891b2",
+    orange:"#ea7308", red:"#c92a2a", violet:"#6d28d9",
+    line:"#e4eaf1", muted:"#667085", ink:"#172033"
+  };
+
+  const fmt = new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
+
+  function shortDate(l){ return String(l).slice(5); }
+  function maxVal(series){ return Math.max(...series.flat().map(v=>Number(v||0)),1); }
+  function compact(v){
+    const n=Number(v||0);
+    if(n>=10000000) return `${(n/10000000).toFixed(1)}Cr`;
+    if(n>=100000)   return `${(n/100000).toFixed(1)}L`;
+    if(n>=1000)     return `${(n/1000).toFixed(1)}K`;
+    return String(Math.round(n));
+  }
+
+  function pts(values, W, H, P, max){
+    const step = values.length>1?(W-P*2)/(values.length-1):0;
+    return values.map((v,i)=>[P+i*step, H-P-(Number(v||0)/max)*(H-P*2)]);
+  }
+
+  function lineChart(id, labels, series, opts){
+    const el = document.getElementById(id);
+    const W=760, H=opts.height||260, P=52;
+    const max = maxVal(series.map(s=>s.values));
+    const grid = [0,1,2,3].map(i=>{
+      const y=P+i*((H-P*2)/3), val=max-(max*i/3);
+      return `<line x1="${P}" y1="${y}" x2="${W-36}" y2="${y}" stroke="${C.line}"/>
+              <text x="${P-10}" y="${y+4}" text-anchor="end" font-size="10" fill="${C.muted}">${compact(val)}</text>`;
+    }).join("");
+
+    const lines = series.map((s,si)=>{
+      const points=pts(s.values,W,H,P,max);
+      const path=points.map((p,i)=>`${i?"L":"M"} ${p[0]} ${p[1]}`).join(" ");
+      const dots=points.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="${s.color}" stroke-width="2"><title>${s.name} ${labels[i]}: ${fmt.format(s.values[i]||0)}</title></circle>`).join("");
+      const area=(si===0&&opts.area)?`${path} L ${W-P} ${H-P} L ${P} ${H-P} Z`:"";
+      return `${area?`<path d="${area}" fill="${s.fill||'none'}"/>`:""}
+              <path d="${path}" fill="none" stroke="${s.color}" stroke-width="${s.width||3}" stroke-linecap="round" stroke-linejoin="round"/>
+              ${dots}`;
+    }).join("");
+
+    const axis=labels.map((l,i)=>{
+      const p=pts(series[0].values,W,H,P,max)[i];
+      return `<line x1="${p[0]}" y1="${H-P}" x2="${p[0]}" y2="${H-P+5}" stroke="${C.line}"/>
+              <text x="${p[0]}" y="${H-8}" text-anchor="middle" font-size="10" fill="${C.muted}">${shortDate(l)}</text>`;
+    }).join("");
+
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img"><${''/* grid */}${grid}
+      <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="${C.line}"/>
+      ${lines}${axis}</svg>`;
+  }
+
+  function p2c(cx,cy,r,a){ const rad=(a-90)*Math.PI/180; return {x:cx+r*Math.cos(rad),y:cy+r*Math.sin(rad)}; }
+  function arc(cx,cy,r,s,e){
+    const a=p2c(cx,cy,r,e),b=p2c(cx,cy,r,s),lg=e-s<=180?"0":"1";
+    return `M ${a.x} ${a.y} A ${r} ${r} 0 ${lg} 0 ${b.x} ${b.y}`;
+  }
+
+  function donut(id,labels,values,palette,legendId){
+    const el=document.getElementById(id);
+    const center=el.querySelector(".donut-center");
+    const total=values.reduce((s,v)=>s+Number(v||0),0);
+    let cursor=0;
+    let svg=`<svg viewBox="0 0 240 240" role="img"><circle cx="120" cy="120" r="78" fill="none" stroke="#e7edf4" stroke-width="32"/>`;
+    if(total){
+      values.forEach((v,i)=>{
+        const angle=(Number(v||0)/total)*360;
+        if(!angle) return;
+        if(angle>=359.99){
+          svg+=`<circle cx="120" cy="120" r="78" fill="none" stroke="${palette[i]}" stroke-width="32"><title>${labels[i]}: ${fmt.format(v||0)}</title></circle>`;
+        } else {
+          svg+=`<path d="${arc(120,120,78,cursor,cursor+angle)}" fill="none" stroke="${palette[i]}" stroke-width="32" stroke-linecap="round"><title>${labels[i]}: ${fmt.format(v||0)}</title></path>`;
+        }
+        cursor+=angle;
+      });
+    } else {
+      svg+=`<text x="120" y="126" text-anchor="middle" font-size="13" fill="${C.muted}">No data</text>`;
+    }
+    svg+="</svg>";
+    el.innerHTML=svg;
+    if(center) el.appendChild(center);
+    if(legendId){
+      document.getElementById(legendId).innerHTML=labels.map((l,i)=>
+        `<span class="legend-item"><span class="swatch" style="--color:${palette[i]};"></span>${l}</span>`
+      ).join("");
+    }
+  }
+
+  function bars(id,labels,values,palette,fmtFn){
+    const el=document.getElementById(id);
+    const W=620,H=245,P=38;
+    const max=Math.max(...values.map(v=>Number(v||0)),1);
+    const avail=W-P*2, bw=Math.min(88,avail/labels.length-18), step=avail/labels.length;
+    const rects=values.map((v,i)=>{
+      const h=(Number(v||0)/max)*(H-P*2);
+      const x=P+i*step+(step-bw)/2, y=H-P-h;
+      return `<g>
+        <rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="7" fill="${palette[i%palette.length]}"/>
+        <text x="${x+bw/2}" y="${Math.max(y-8,14)}" text-anchor="middle" font-size="12" font-weight="700" fill="${C.ink}">${fmtFn(v)}</text>
+        <text x="${x+bw/2}" y="${H-12}" text-anchor="middle" font-size="11" fill="${C.muted}">${labels[i]}</text>
+      </g>`;
+    }).join("");
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">
+      <line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="${C.line}"/>
+      ${rects}</svg>`;
+  }
+
+  lineChart("income-trend", data.incomeLabels,
+    [{name:"Income",values:data.incomeValues,color:C.green,fill:"rgba(22,128,60,0.14)",width:4}],
+    {label:"Income trend",height:300,area:true});
+
+  donut("commission-mix", data.commissionTypeLabels, data.commissionTypeValues,
+    [C.cyan,C.orange,C.violet,C.green,C.blue], "commission-mix-legend");
+
+  lineChart("business-trend", data.businessLabels,
+    [{name:"Amount",values:data.businessAmount,color:C.blue,width:4},
+     {name:"PV",values:data.businessPv,color:C.green,width:3},
+     {name:"BV",values:data.businessBv,color:C.orange,width:3}],
+    {label:"Business trend",height:245});
+
+  bars("network-bars", data.networkLabels, data.networkValues,
+    [C.blue,C.violet], v=>String(v||0));
+
+  donut("wallet-mix", data.walletMixLabels, data.walletMixValues,
+    [C.green,C.red,C.blue], "wallet-mix-legend");
+
+  bars("commission-status", data.commissionStatusLabels, data.commissionStatusValues,
+    [C.green,C.orange], v=>fmt.format(v||0));
+
+  lineChart("wallet-flow", data.walletLabels,
+    [{name:"Credit",values:data.walletCredit,color:C.green,width:4},
+     {name:"Debit",values:data.walletDebit,color:C.red,width:4}],
+    {label:"Wallet cashflow",height:245});
+</script>
+
+{% endif %}
 </body>
-
 </html>
-

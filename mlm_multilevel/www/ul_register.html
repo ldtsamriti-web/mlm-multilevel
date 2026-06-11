@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Unilevel Registration</title>
+	<style>
+		body {
+			margin: 0;
+			padding: 32px 16px;
+			background: #f5f7fb;
+			color: #172033;
+			font-family: Arial, sans-serif;
+		}
+
+		.shell {
+			max-width: 560px;
+			margin: 0 auto;
+		}
+
+		.card {
+			background: #fff;
+			border: 1px solid #e4eaf1;
+			border-radius: 8px;
+			box-shadow: 0 12px 28px rgba(16, 24, 40, 0.08);
+			padding: 24px;
+		}
+
+		h1 {
+			margin: 0 0 6px;
+			font-size: 26px;
+		}
+
+		.sub {
+			margin-bottom: 22px;
+			color: #667085;
+			font-size: 13px;
+		}
+
+		label {
+			display: block;
+			margin: 14px 0 6px;
+			font-size: 12px;
+			font-weight: 700;
+			color: #344054;
+		}
+
+		input {
+			width: 100%;
+			min-height: 38px;
+			border: 1px solid #d0d5dd;
+			border-radius: 6px;
+			padding: 8px 10px;
+			font-size: 14px;
+			box-sizing: border-box;
+		}
+		select {
+		width: 100%;
+		min-height: 38px;
+		border: 1px solid #d0d5dd;
+		border-radius: 6px;
+		padding: 8px 10px;
+		font-size: 14px;
+	}
+
+		input[readonly] {
+			background: #f2f4f7;
+			color: #475467;
+		}
+
+		.actions {
+			display: flex;
+			justify-content: flex-end;
+			gap: 10px;
+			margin-top: 20px;
+		}
+
+		button {
+			border: 0;
+			border-radius: 6px;
+			padding: 10px 16px;
+			background: #111827;
+			color: #fff;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		button:disabled {
+			opacity: 0.55;
+			cursor: not-allowed;
+		}
+
+		.message {
+			margin-top: 16px;
+			padding: 12px;
+			border-radius: 6px;
+			font-size: 13px;
+		}
+
+		.error {
+			background: #fee2e2;
+			color: #991b1b;
+		}
+
+		.success {
+			background: #e8f5e9;
+			color: #166534;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="shell">
+		<div class="card">
+			<h1>Unilevel Registration</h1>
+			<div class="sub">
+				{% if sponsor_name %}
+				Sponsor: {{ sponsor_name }} ({{ ref }})
+				{% else %}
+				Create your distributor account
+				{% endif %}
+			</div>
+
+			{% if error %}
+			<div class="message error">{{ error }}</div>
+			{% else %}
+			<form id="registration-form">
+
+				<label>Distributor Name</label>
+				<input id="distributor_name" required>
+
+				<label>Mobile Number</label>
+				<input id="mobile_number" required>
+
+				<label>Email</label>
+				<input id="email" type="email" required>
+
+				<label>Country</label>
+				<input id="country" value="India" required>
+
+				<label>Sponsor</label>
+				<input id="sponsor" value="{{ ref }}" readonly>
+
+				<label>Starter Package</label>
+				<select id="starter_package" required>
+					<option value="">Select Package</option>
+				</select>
+
+				<div class="actions">
+					<button id="submit-btn" type="submit">
+						Register
+					</button>
+				</div>
+
+			</form>
+			<div id="message"></div>
+			{% endif %}
+		</div>
+	</div>
+	<script>
+
+		const form = document.getElementById("registration-form");
+		const button = document.getElementById("submit-btn");
+		const message = document.getElementById("message");
+
+		fetch(
+			"/api/method/mlm_multilevel.www.ul_register.get_starter_packages"
+		)
+		.then(r => r.json())
+		.then(r => {
+
+			const packages = r.message || [];
+			const select = document.getElementById("starter_package");
+
+			packages.forEach(pkg => {
+
+				const option = document.createElement("option");
+
+				option.value = pkg.name;
+
+				option.text =
+					`${pkg.package_name} - ₹${pkg.price} (PV: ${pkg.pv})`;
+
+				select.appendChild(option);
+
+			});
+		});
+
+
+		if (form) {
+
+			form.addEventListener("submit", (event) => {
+
+				event.preventDefault();
+
+				button.disabled = true;
+
+				message.innerHTML = "";
+
+				const params = new URLSearchParams({
+
+					distributor_name:
+						document.getElementById("distributor_name").value,
+
+					mobile_number:
+						document.getElementById("mobile_number").value,
+
+					email:
+						document.getElementById("email").value,
+
+					country:
+						document.getElementById("country").value,
+
+					sponsor:
+						document.getElementById("sponsor").value,
+
+					starter_package:
+						document.getElementById("starter_package").value
+
+				});
+
+				fetch(
+					`/api/method/mlm_multilevel.www.ul_register.register?${params.toString()}`
+				)
+				.then(response => response.json())
+				.then(response => {
+
+					if (response.exc || response._server_messages) {
+						throw new Error();
+					}
+
+					const data = response.message || {};
+
+					message.innerHTML = `
+					<div class="message success">
+						Registration submitted.<br>
+						Distributor ID:
+						<strong>${data.name}</strong>
+					</div>`;
+				})
+				.catch(() => {
+
+					message.innerHTML = `
+					<div class="message error">
+						Registration failed.
+					</div>`;
+
+					button.disabled = false;
+				});
+			});
+		}
+
+	</script>
+
+	</body>
+
+</html>

@@ -1,0 +1,197 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "UL-BT-.####",
+ "creation": "2026-05-28 15:14:48.725825",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_hu44",
+  "distributor",
+  "transaction_type",
+  "commission_plan",
+  "plan_type",
+  "starter_package",
+  "column_break_ktwb",
+  "posting_date",
+  "status",
+  "sponsor_name",
+  "payment_type",
+  "section_break_gpzd",
+  "amount",
+  "pv",
+  "product_commission_rate",
+  "column_break_zmzr",
+  "bv",
+  "commissionable_pv",
+  "section_break_zlhh",
+  "commission_processed_on",
+  "commission_processed",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_hu44",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "distributor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Distributor",
+   "options": "UL Distributor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "transaction_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Transaction Type",
+   "options": "Product Kit\nInvestment\nSubscription",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_ktwb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Draft\nPaid\nCancelled"
+  },
+  {
+   "fieldname": "sponsor_name",
+   "fieldtype": "Link",
+   "label": "sponsor name",
+   "options": "UL Distributor"
+  },
+  {
+   "fieldname": "section_break_gpzd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": " Investment Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pv",
+   "fieldtype": "Float",
+   "label": "PV"
+  },
+  {
+   "fieldname": "column_break_zmzr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bv",
+   "fieldtype": "Float",
+   "label": "BV"
+  },
+  {
+   "fieldname": "section_break_zlhh",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Long Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "UL Business Transaction",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "product_commission_rate",
+   "fieldtype": "Percent",
+   "label": "Product Commission Rate"
+  },
+  {
+   "fieldname": "commissionable_pv",
+   "fieldtype": "Float",
+   "label": "Commissionable PV"
+  },
+  {
+   "fieldname": "commission_processed_on",
+   "fieldtype": "Datetime",
+   "label": "Commission Processed On"
+  },
+  {
+   "default": "0",
+   "fieldname": "commission_processed",
+   "fieldtype": "Check",
+   "label": "Commission Processed"
+  },
+  {
+   "fieldname": "commission_plan",
+   "fieldtype": "Link",
+   "label": "Commission Plan",
+   "options": "Commission Plan"
+  },
+  {
+   "fieldname": "plan_type",
+   "fieldtype": "Select",
+   "label": "Plan Type",
+   "options": "Unilevel\nMatrix"
+  },
+  {
+   "fieldname": "payment_type",
+   "fieldtype": "Select",
+   "label": "Payment Type",
+   "options": "One time\nInstallments\nBank"
+  },
+  {
+   "fieldname": "starter_package",
+   "fieldtype": "Link",
+   "label": "Starter Package",
+   "options": "Starter Package"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-06-11 14:52:51.871851",
+ "modified_by": "Administrator",
+ "module": "ML Transaction",
+ "name": "UL Business Transaction",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

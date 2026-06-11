@@ -137,34 +137,24 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"UL Distributor": {
+		"after_insert": "mlm_multilevel.bonus.doc_events.on_distributor_after_insert",
+		"on_update": "mlm_multilevel.bonus.doc_events.on_distributor_update",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"mlm_multilevel.tasks.all"
-# 	],
-# 	"daily": [
-# 		"mlm_multilevel.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"mlm_multilevel.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"mlm_multilevel.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"mlm_multilevel.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"mlm_multilevel.bonus.tasks.process_daily_bonuses"
+	],
+	"monthly": [
+		"mlm_multilevel.bonus.tasks.process_monthly_bonuses"
+	],
+}
 
 # Testing
 # -------
@@ -246,4 +236,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

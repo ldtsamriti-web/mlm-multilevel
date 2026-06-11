@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "UL-DID-####",
+ "creation": "2026-05-27 23:49:11.482729",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "distributor",
+  "distributor_name",
+  "sponsor",
+  "parent_distributor",
+  "commission_plan",
+  "position_index",
+  "children_count",
+  "section_break_lpwx",
+  "tree_path",
+  "depth_level",
+  "is_root"
+ ],
+ "fields": [
+  {
+   "fieldname": "distributor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Distributor",
+   "options": "UL Distributor",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "sponsor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Sponsor",
+   "options": "UL Distributor"
+  },
+  {
+   "fieldname": "parent_distributor",
+   "fieldtype": "Link",
+   "label": "Parent Distributor",
+   "options": "UL Distributor"
+  },
+  {
+   "fieldname": "section_break_lpwx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "tree_path",
+   "fieldtype": "Long Text",
+   "label": "Tree Path"
+  },
+  {
+   "fieldname": "depth_level",
+   "fieldtype": "Int",
+   "label": "Depth Level"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_root",
+   "fieldtype": "Check",
+   "label": "Is Root"
+  },
+  {
+   "fieldname": "children_count",
+   "fieldtype": "Int",
+   "label": "Children Count"
+  },
+  {
+   "fieldname": "commission_plan",
+   "fieldtype": "Link",
+   "label": "Commission Plan",
+   "options": "Commission Plan"
+  },
+  {
+   "fieldname": "position_index",
+   "fieldtype": "Int",
+   "label": "Position Index"
+  },
+  {
+   "fieldname": "distributor_name",
+   "fieldtype": "Data",
+   "label": "Distributor Name",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-11 17:13:41.288934",
+ "modified_by": "Administrator",
+ "module": "ML Network",
+ "name": "UL Network Node",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

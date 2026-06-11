@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Unilevel Wallet</title>
+	<style>
+		body { font-family: Arial, sans-serif; padding: 30px; background: #f5f7fb; color: #172033; }
+		.shell { max-width: 1180px; margin: 0 auto; }
+		.topbar { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
+		h1 { margin: 0 0 6px; font-size: 26px; }
+		.sub { color: #667085; font-size: 13px; }
+		.nav { display: flex; gap: 10px; flex-wrap: wrap; }
+		.nav a { color: #2563eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+		.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+		.stat-card, .card { background: white; border: 1px solid #e4eaf1; border-radius: 8px; box-shadow: 0 12px 28px rgba(16, 24, 40, 0.08); }
+		.stat-card { padding: 18px; }
+		.stat-label { font-size: 12px; color: #667085; font-weight: 700; text-transform: uppercase; }
+		.stat-value { margin-top: 10px; font-size: 26px; font-weight: 800; }
+		.green { color: #16803c; }
+		.red { color: #c62828; }
+		.blue { color: #2563eb; }
+		.card { padding: 18px; overflow-x: auto; }
+		table { width: 100%; border-collapse: collapse; min-width: 760px; }
+		th { text-align: left; color: #667085; padding: 11px 8px; border-bottom: 1px solid #e4eaf1; font-size: 12px; }
+		td { padding: 11px 8px; border-bottom: 1px solid #e4eaf1; font-size: 13px; }
+		.badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; display: inline-block; }
+		.badge-credit { background: #e8f5e9; color: #16803c; }
+		.badge-debit { background: #ffebee; color: #c62828; }
+		.amount-credit { color: #16803c; font-weight: 700; }
+		.amount-debit { color: #c62828; font-weight: 700; }
+		.error { text-align: center; color: #c62828; font-size: 18px; margin-top: 50px; }
+		@media (max-width: 760px) { body { padding: 16px; } .topbar, .stats { display: block; } .stat-card { margin-bottom: 12px; } .nav { margin-top: 12px; } }
+	</style>
+</head>
+
+<body>
+	<div class="shell">
+		{% if error %}
+		<div class="error">{{ error }}</div>
+		{% else %}
+		<div class="topbar">
+			<div>
+				<h1>Unilevel Wallet</h1>
+				<div class="sub">{{ distributor_name }} ({{ distributor }}){% if last_updated %} · Updated {{ last_updated }}{% endif %}</div>
+			</div>
+			<div class="nav">
+				<a href="/ml_dashboard?distributor={{ distributor }}">Dashboard</a>
+				<a href="/ml_commissions?distributor={{ distributor }}">Commissions</a>
+				<a href="/ml_payouts?distributor={{ distributor }}">Payouts</a>
+				<a href="/ml_rank_history?distributor={{ distributor }}">Rank History</a>
+			</div>
+		</div>
+
+		<div class="stats">
+			<div class="stat-card">
+				<div class="stat-label">Available Balance</div>
+				<div class="stat-value green">INR {{ balance }}</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-label">Total Credited</div>
+				<div class="stat-value blue">INR {{ total_credit }}</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-label">Total Debited</div>
+				<div class="stat-value red">INR {{ total_debit }}</div>
+			</div>
+		</div>
+
+		<div class="card">
+			<h3 style="margin:0 0 14px;">Wallet Transaction History</h3>
+			{% if transactions %}
+			<table>
+				<thead>
+					<tr>
+						<th>Date</th>
+						<th>Type</th>
+						<th>Amount</th>
+						<th>Balance Before</th>
+						<th>Balance After</th>
+						<th>Reference</th>
+						<th>Remarks</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for t in transactions %}
+					<tr>
+						<td>{{ t.posting_date }}</td>
+						<td><span class="badge badge-{{ t.transaction_type.lower() }}">{{ t.transaction_type }}</span></td>
+						<td class="amount-{{ t.transaction_type.lower() }}">{% if t.transaction_type == "Credit" %}+{% else %}-{% endif %}INR {{ t.amount }}</td>
+						<td>INR {{ t.balance_before }}</td>
+						<td>INR {{ t.balance_after }}</td>
+						<td>{{ t.reference_type or "-" }}{% if t.reference_name %}: {{ t.reference_name }}{% endif %}</td>
+						<td>{{ t.remarks or "-" }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p class="sub" style="text-align:center;">No wallet transactions yet.</p>
+			{% endif %}
+		</div>
+		{% endif %}
+	</div>
+</body>
+
+</html>

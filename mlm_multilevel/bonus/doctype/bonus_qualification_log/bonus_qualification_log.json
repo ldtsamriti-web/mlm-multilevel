@@ -1,0 +1,122 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-06-10 12:58:26.425807",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_mjze",
+  "distributor_type",
+  "distributor",
+  "bonus_plan",
+  "bonus_category",
+  "qualified_on",
+  "status",
+  "column_break_rnwn",
+  "bonus_amount",
+  "period",
+  "evaluation_data",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_mjze",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "UL Distributor",
+   "fieldname": "distributor_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Distributor Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "distributor",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Distributor",
+   "options": "distributor_type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bonus_plan",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bonus Plan",
+   "options": "Bonus Plan"
+  },
+  {
+   "fieldname": "bonus_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bonus Category",
+   "options": "\nFast Start\nRank Advancement\nMatching\nGeneration\nCar Bonus\nLifestyle Bonus\nContest Bonus"
+  },
+  {
+   "fieldname": "qualified_on",
+   "fieldtype": "Date",
+   "label": "Qualified On"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Qualified\nFailed\nPaid\nCancelled"
+  },
+  {
+   "fieldname": "column_break_rnwn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bonus_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Bonus Amount"
+  },
+  {
+   "description": "Month period (e.g. 2026-06)",
+   "fieldname": "period",
+   "fieldtype": "Data",
+   "label": "Period"
+  },
+  {
+   "description": "JSON snapshot of qualification criteria values at evaluation time",
+   "fieldname": "evaluation_data",
+   "fieldtype": "Small Text",
+   "label": "Evaluation Data"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-11 13:00:49.623149",
+ "modified_by": "Administrator",
+ "module": "Bonus",
+ "name": "Bonus Qualification Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

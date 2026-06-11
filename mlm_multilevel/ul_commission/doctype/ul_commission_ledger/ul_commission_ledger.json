@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-05-29 16:54:44.748615",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_lzxu",
+  "earning_distributor",
+  "source_distributor",
+  "source_transaction",
+  "commission_type",
+  "column_break_tmds",
+  "level",
+  "base_pv",
+  "product_commission_rate",
+  "level_commission_percent",
+  "section_break_maba",
+  "commission_amount",
+  "posting_date",
+  "column_break_kbjz",
+  "status",
+  "wallet_posted",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_lzxu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "earning_distributor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Earning Distributor",
+   "options": "UL Distributor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_distributor",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Source Distributor",
+   "options": "UL Distributor",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_transaction",
+   "fieldtype": "Link",
+   "label": "Source Transaction",
+   "options": "UL Business Transaction"
+  },
+  {
+   "fieldname": "commission_type",
+   "fieldtype": "Select",
+   "label": "Commission Type",
+   "options": "Unilevel\nMatrix\nMatching\nFast Start\nGeneration"
+  },
+  {
+   "fieldname": "column_break_tmds",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Int",
+   "label": "Level"
+  },
+  {
+   "fieldname": "base_pv",
+   "fieldtype": "Float",
+   "label": "Base PV"
+  },
+  {
+   "fieldname": "product_commission_rate",
+   "fieldtype": "Percent",
+   "label": "Product Commission Rate"
+  },
+  {
+   "fieldname": "level_commission_percent",
+   "fieldtype": "Percent",
+   "label": "Level Commission Percent"
+  },
+  {
+   "fieldname": "section_break_maba",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "commission_amount",
+   "fieldtype": "Currency",
+   "label": "Commission Amount"
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date"
+  },
+  {
+   "fieldname": "column_break_kbjz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nApproved\nPaid\nCancelled"
+  },
+  {
+   "default": "0",
+   "fieldname": "wallet_posted",
+   "fieldtype": "Check",
+   "label": "Wallet Posted"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "UL Commission Ledger",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-06-09 16:23:00.664695",
+ "modified_by": "Administrator",
+ "module": "UL Commission",
+ "name": "UL Commission Ledger",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

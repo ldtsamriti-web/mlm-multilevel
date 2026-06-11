@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-06-10 12:30:45.059734",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "earning_distributor_type",
+  "earning_distributor",
+  "source_distributor_type",
+  "source_distributor",
+  "source_transaction_type",
+  "source_transaction",
+  "bonus_type",
+  "bonus_category",
+  "bonus_percent",
+  "column_break_yorv",
+  "bonus_amount",
+  "posting_date",
+  "period",
+  "status",
+  "wallet_posted",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "UL Distributor",
+   "fieldname": "earning_distributor_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Earning Distributor Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "earning_distributor",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Earning Distributor",
+   "options": "earning_distributor_type",
+   "reqd": 1
+  },
+  {
+   "default": "UL Distributor",
+   "fieldname": "source_distributor_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Source Distributor Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "source_distributor",
+   "fieldtype": "Dynamic Link",
+   "label": "Source Distributor",
+   "options": "source_distributor_type"
+  },
+  {
+   "default": "UL Business Transaction",
+   "fieldname": "source_transaction_type",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Source Transaction Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "source_transaction",
+   "fieldtype": "Dynamic Link",
+   "label": "Source Transaction",
+   "options": "source_transaction_type"
+  },
+  {
+   "fieldname": "bonus_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Bonus Plan",
+   "options": "Bonus Plan"
+  },
+  {
+   "fieldname": "bonus_category",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Bonus Category",
+   "options": "\nFast Start\nRank Advancement\nMatching\nGeneration\nCar Bonus\nLifestyle Bonus\nContest Bonus"
+  },
+  {
+   "fieldname": "bonus_percent",
+   "fieldtype": "Percent",
+   "label": "Bonus Percent"
+  },
+  {
+   "fieldname": "column_break_yorv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bonus_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Bonus Amount"
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date"
+  },
+  {
+   "description": "Month period (e.g. 2026-06)",
+   "fieldname": "period",
+   "fieldtype": "Data",
+   "label": "Period"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nApproved\nPaid\nCancelled"
+  },
+  {
+   "default": "0",
+   "fieldname": "wallet_posted",
+   "fieldtype": "Check",
+   "label": "Wallet Posted"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Bonus Ledger",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-06-11 13:00:48.550075",
+ "modified_by": "Administrator",
+ "module": "Bonus",
+ "name": "Bonus Ledger",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

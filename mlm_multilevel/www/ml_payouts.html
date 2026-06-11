@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Unilevel Payouts</title>
+	<style>
+		body { font-family: Arial, sans-serif; padding: 30px; background: #f5f7fb; color: #172033; }
+		.shell { max-width: 1180px; margin: 0 auto; }
+		.topbar { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 22px; }
+		h1 { margin: 0 0 6px; font-size: 26px; }
+		.sub { color: #667085; font-size: 13px; }
+		.nav { display: flex; gap: 10px; flex-wrap: wrap; }
+		.nav a { color: #2563eb; text-decoration: none; font-weight: 700; font-size: 13px; }
+		.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+		.stat-card, .card { background: white; border: 1px solid #e4eaf1; border-radius: 8px; box-shadow: 0 12px 28px rgba(16, 24, 40, 0.08); }
+		.stat-card { padding: 18px; }
+		.stat-label { font-size: 12px; color: #667085; font-weight: 700; text-transform: uppercase; }
+		.stat-value { margin-top: 10px; font-size: 26px; font-weight: 800; }
+		.green { color: #16803c; }
+		.blue { color: #2563eb; }
+		.orange { color: #d97706; }
+		.card { padding: 18px; overflow-x: auto; }
+		table { width: 100%; border-collapse: collapse; min-width: 760px; }
+		th { text-align: left; color: #667085; padding: 11px 8px; border-bottom: 1px solid #e4eaf1; font-size: 12px; }
+		td { padding: 11px 8px; border-bottom: 1px solid #e4eaf1; font-size: 13px; }
+		.badge { padding: 4px 10px; border-radius: 999px; font-size: 12px; display: inline-block; }
+		.badge-paid { background: #e8f5e9; color: #16803c; }
+		.badge-pending, .badge-approved { background: #fff3e0; color: #d97706; }
+		.badge-rejected, .badge-cancelled { background: #ffebee; color: #c62828; }
+		.error { text-align: center; color: #c62828; font-size: 18px; margin-top: 50px; }
+		@media (max-width: 760px) { body { padding: 16px; } .topbar, .stats { display: block; } .stat-card { margin-bottom: 12px; } .nav { margin-top: 12px; } }
+	</style>
+</head>
+
+<body>
+	<div class="shell">
+		{% if error %}
+		<div class="error">{{ error }}</div>
+		{% else %}
+		<div class="topbar">
+			<div>
+				<h1>Unilevel Payouts</h1>
+				<div class="sub">{{ distributor_name }} ({{ distributor }})</div>
+			</div>
+			<div class="nav">
+				<a href="/ml_dashboard?distributor={{ distributor }}">Dashboard</a>
+				<a href="/ml_wallet?distributor={{ distributor }}">Wallet</a>
+				<a href="/ml_commissions?distributor={{ distributor }}">Commissions</a>
+				<a href="/ml_rank_history?distributor={{ distributor }}">Rank History</a>
+			</div>
+		</div>
+
+		<div class="stats">
+			<div class="stat-card">
+				<div class="stat-label">Total Requested</div>
+				<div class="stat-value blue">INR {{ total_requested }}</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-label">Total Paid</div>
+				<div class="stat-value green">INR {{ total_paid }}</div>
+			</div>
+			<div class="stat-card">
+				<div class="stat-label">Pending Requests</div>
+				<div class="stat-value orange">{{ pending_count }}</div>
+			</div>
+		</div>
+
+		<div class="card">
+			<h3 style="margin:0 0 14px;">Payout History</h3>
+			{% if payouts %}
+			<table>
+				<thead>
+					<tr>
+						<th>ID</th>
+						<th>Date</th>
+						<th>Request Amount</th>
+						<th>Charges</th>
+						<th>Net Amount</th>
+						<th>Method</th>
+						<th>Status</th>
+						<th>Approved By</th>
+						<th>Approved On</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for p in payouts %}
+					<tr>
+						<td>{{ p.name }}</td>
+						<td>{{ p.request_date }}</td>
+						<td>INR {{ p.request_amount }}</td>
+						<td>INR {{ p.charges or 0 }}</td>
+						<td>INR {{ p.net_amount or 0 }}</td>
+						<td>{{ p.payout_method }}</td>
+						<td><span class="badge badge-{{ p.status.lower() }}">{{ p.status }}</span></td>
+						<td>{{ p.approved_by or "-" }}</td>
+						<td>{{ p.approved_on or "-" }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p class="sub" style="text-align:center;">No payouts yet.</p>
+			{% endif %}
+		</div>
+		{% endif %}
+	</div>
+</body>
+
+</html>

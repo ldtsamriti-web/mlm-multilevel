@@ -4,23 +4,37 @@ import frappe
 @frappe.whitelist()
 def get_tree():
 
-    members = frappe.get_all(
-        "ML Distributor",
+    nodes = frappe.get_all(
+        "UL Network Node",
         fields=[
-            "name",
-            "distributor_name",
-            "placement_parent"
+            "distributor",
+            "parent_distributor"
         ]
+    )
+
+    distributor_names = dict(
+        frappe.get_all(
+            "UL Distributor",
+            fields=["name", "distributor_name"],
+            as_list=True,
+        )
     )
 
     tree = []
 
-    for member in members:
+    # Invisible root node
+    tree.append({
+        "id": "ROOT",
+        "name": "ROOT",
+        "parent": ""
+    })
+
+    for node in nodes:
 
         tree.append({
-            "id": member.name,
-            "name": member.distributor_name,
-            "parent": member.placement_parent
+            "id": node.distributor,
+            "name": distributor_names.get(node.distributor),
+            "parent": node.parent_distributor or "ROOT"
         })
 
     return tree
